@@ -41,6 +41,21 @@ This release embeds an Appsmith version bump (v2.6.0 to v2.7.0).
 
 * Upgrade Appsmith from v2.6.0 to v2.7.0. Among the changes: an *Auto Height* option for the Table widget, which grows to fit the chosen number of rows per page, *Show share* and *Show all apps* navigation settings to hide those buttons in published applications, a *Select All* option in every section of the page export dialog, tooltips on Button Group buttons, a *Title font color* setting for the JSON Form widget, plain text instead of raw HTML for HTML columns in Table CSV and Excel downloads, several Table and JSON Form fixes, and several security fixes.
 
+[discrete]
+=== Bug fixes
+
+[[v1.3.23-security-fixes]]
+*Security fixes*
+
+* CVE-530: text - A norm.Iter can enter an infinite loop when handling input containing invalid UTF-8 bytes. (public CVE-2026-56852)
+* CVE-644: netty-codec-http - HttpServerCodec response desynchronization (public XRAY-1075316)
+* CVE-691: go - When "Trailer" headers are sent by a client, the HTTP server internally uses the header values to populate the Requ (public CVE-2026-78659)
+* CVE-694: go - When parsing a Range header containing a large number of small ranges, FileServer(FS), ServeContent, and ServeFile( (public CVE-2026-78667)
+* CVE-695: go - A malicious HTTP/2 peer can cause excessive CPU consumption in the client or server by opening a large number of st (public CVE-2026-78669)
+* CVE-697: go - When an HTTP server handler sends a 2xx response to an HTTP/1 CONNECT request and returns without hijacking the con (public CVE-2026-94439)
+* CVE-725: go - HTTP/2 servers could end up crashing due to inadvertently modifying its HPACK encoder concurrently. This happens be (public CVE-2026-97032)
+* CVE-812: apt - On Debian, Ubuntu, and derivative Linux distributions, an on-path attacker who can manipulate the HTTP traffic (in (public CVE-2026-109518)
+
 [[v1.3.22]]
 == UI Builder 1.3.22 (2026-11-09)
 

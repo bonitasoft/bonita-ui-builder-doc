@@ -2,6 +2,36 @@
 :page-aliases: ROOT:ui-builder-release-notes.adoc
 :description: This is the release notes for Bonita UI Builder
 
+[[v1.3.26]]
+== UI Builder 1.3.26 (2026-12-21)
+
+This release embeds an Appsmith version bump (v2.7.3 to v2.8.3).
+
+[IMPORTANT]
+====
+* A REST API or GraphQL datasource that uses authentication, headers, query parameters or a signature now needs a fixed scheme, host and port in its URL: an action whose path or pagination URL points to another origin fails, and a redirect to another origin is followed without the datasource's authentication, headers and signature. Set the final URL, such as the `https` one, in the datasource.
+* With smart BSON substitution on and strict values off, a bound string in a MongoDB query now stays a single string value, unless the whole value is a single literal such as `ObjectId("…")`: check the queries that relied on the previous behavior.
+* Firestore datasources now require a Google service account JSON key that uses Google's standard endpoints: replace any other kind of credentials with a service account key from the Google Cloud Console.
+* The *Database name* field of an Amazon Redshift datasource is now used as entered: remove any connection options or URL encoding from this field.
+* AWS Lambda datasources now accept AWS access keys and, on self-hosted instances, instance roles. If a query reports an invalid authentication type, select the authentication type again, fill in its required fields, and save the datasource.
+====
+
+[discrete]
+=== Improvements
+
+* Upgrade Appsmith from v2.7.3 to v2.8.3. Among the changes: administrators can recover an account without email through an admin-generated recovery link, password reset links no longer appear in the logs, Google Sheets queries work on sheets whose name contains `&`, the query editor shows why an AWS Lambda query failed and the datasource page lists why a saved datasource is invalid, Git actions check the user's permission before loading the application, disabled Classic widgets use slightly darker text for better readability, and several security fixes.
+
+[discrete]
+=== Bug fixes
+
+* Fixed the UI Builder container becoming unhealthy when Redis is configured with a `redis-sentinel://` URL: the MCP process now stays idle in this configuration, even when *MCP Server* is turned on in *Admin Settings*. (BPA-1101)
+
+[[v1.3.26-security-fixes]]
+*Security fixes*
+
+* CVE-940: netty-buffer - Vulnerability in `AdaptivePoolingAllocator` that can cause a buffer overflow (public CVE-2026-147409)
+* CVE-943: netty-codec-http2 - Denial of service through HTTP/2 header names in `HpackDecoder` (public CVE-2026-147423)
+
 [[v1.3.25]]
 == UI Builder 1.3.25 (2026-12-03)
 
